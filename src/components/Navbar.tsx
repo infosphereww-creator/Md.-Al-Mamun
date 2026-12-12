@@ -265,19 +265,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               )}
 
-              {/* Desktop-only Download App */}
+              {/* Mobile + Desktop Download / Install App Button */}
               <button
                 type="button"
                 onClick={onOpenDownloadPWA}
-                className={`hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   isInstalled
-                    ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-                    : 'bg-emerald-950/40 border-emerald-500/30 text-emerald-300 hover:bg-emerald-900/40 hover:border-emerald-500/60 shadow-sm'
+                    ? 'hidden xl:flex bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                    : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-400 shadow-sm'
                 }`}
                 title={t('downloadMobileApp')}
               >
-                <Smartphone className="h-3.5 w-3.5 text-emerald-400" />
-                <span>{isInstalled ? t('mobileReady') : t('downloadApp')}</span>
+                <Download className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                <span className="hidden sm:inline">{isInstalled ? t('mobileReady') : t('downloadApp')}</span>
+                <span className="sm:hidden">{lang === 'bn' ? 'অ্যাপ' : 'App'}</span>
               </button>
 
               {/* Desktop Currency Selector (also inside 3-line drawer for mobile) */}
@@ -574,6 +575,32 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Scrollable Drawer Content */}
             <div className="flex-1 overflow-y-auto p-3 space-y-1">
+              {!isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsDrawerOpen(false);
+                    onOpenDownloadPWA();
+                  }}
+                  className="w-full mb-2 flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-emerald-600/25 via-emerald-900/30 to-teal-900/20 border border-emerald-500/45 text-emerald-200 hover:border-emerald-400 transition-all cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
+                      <Download className="h-4 w-4 stroke-[2.4]" />
+                    </div>
+                    <div className="min-w-0 text-left">
+                      <div className="text-xs font-extrabold text-white truncate">
+                        {t('downloadMobileApp')}
+                      </div>
+                      <div className="text-[10px] text-emerald-200/80 truncate">
+                        {t('installIosAndroidDesc')}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-emerald-300 shrink-0" />
+                </button>
+              )}
+
               <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 {t('navigationTabs')}
               </div>

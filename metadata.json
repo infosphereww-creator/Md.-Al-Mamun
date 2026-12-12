@@ -1,0 +1,6 @@
+{
+  "name": "Personal Accounts",
+  "description": "Personal Accounts - Modern financial tracking with accounts, income, expense, and instant transfers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
